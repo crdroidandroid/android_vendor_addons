@@ -272,7 +272,7 @@
         </font>
     </family>
 
-    <family-list customizationType="new-named-family" name="google-sans-flex" fallback="google-sans">
+    <family-list customizationType="new-named-family" name="google-sans-flex" fallback="google-sans-text">
         <family>
             <font style="normal" weight="100">GoogleSansFlex-Regular.ttf
                 <axis stylevalue="100" tag="wght"/>
@@ -336,35 +336,6 @@
             <font style="italic" weight="900">GoogleSansFlex-Regular.ttf
                 <axis stylevalue="900" tag="wght"/>
                 <axis tag="slnt" stylevalue="-10"/>
-            </font>
-        </family>
-        <family>
-            <font style="normal" weight="100">GoogleSans-Regular.ttf
-                <axis stylevalue="100" tag="wght"/>
-            </font>
-            <font style="normal" weight="200">GoogleSans-Regular.ttf
-                <axis stylevalue="200" tag="wght"/>
-            </font>
-            <font style="normal" weight="300">GoogleSans-Regular.ttf
-                <axis stylevalue="300" tag="wght"/>
-            </font>
-            <font style="normal" weight="400">GoogleSans-Regular.ttf
-                <axis stylevalue="400" tag="wght"/>
-            </font>
-            <font style="normal" weight="500">GoogleSans-Regular.ttf
-                <axis stylevalue="500" tag="wght"/>
-            </font>
-            <font style="normal" weight="600">GoogleSans-Regular.ttf
-                <axis stylevalue="600" tag="wght"/>
-            </font>
-            <font style="normal" weight="700">GoogleSans-Regular.ttf
-                <axis stylevalue="700" tag="wght"/>
-            </font>
-            <font style="normal" weight="800">GoogleSans-Regular.ttf
-                <axis stylevalue="800" tag="wght"/>
-            </font>
-            <font style="normal" weight="900">GoogleSans-Regular.ttf
-                <axis stylevalue="900" tag="wght"/>
             </font>
         </family>
     </family-list>
