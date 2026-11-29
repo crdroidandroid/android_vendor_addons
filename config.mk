@@ -57,7 +57,8 @@ PRODUCT_PACKAGES += \
     GlanceableHubSysuiConfigOverlay \
     LauncherIconsOverlay \
     PixelLauncherOverlayCustom \
-    PixelSetupWizardOverlayExpressive
+    PixelSetupWizardOverlayExpressive \
+    SystemIntelligenceConfigOverlay
 
 # Fonts
 PRODUCT_PACKAGES += \

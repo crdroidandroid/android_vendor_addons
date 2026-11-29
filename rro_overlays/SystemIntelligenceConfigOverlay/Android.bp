@@ -1,0 +1,9 @@
+//
+// SPDX-FileCopyrightText: crDroid Android Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+runtime_resource_overlay {
+    name: "SystemIntelligenceConfigOverlay",
+    product_specific: true,
+}
