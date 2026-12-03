@@ -15,21 +15,18 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.net.Uri
-import android.os.Build
 import android.os.Handler
 import android.os.UserHandle
 import android.provider.Settings
 import android.util.TypedValue
 
 import androidx.annotation.ColorInt
-import androidx.core.graphics.ColorUtils
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 
 import com.google.android.material.R
 
-import kotlin.math.abs
 import kotlin.random.Random
 
 object IconTinterUtils {
@@ -89,50 +86,38 @@ object IconTinterUtils {
 
     private data class IconColors(@ColorInt val bg: Int, @ColorInt val fg: Int)
 
+    private data class IconConfig(val style: Int, val randomColors: Boolean, val cornerStyle: Int)
+
     private val colorCache = HashMap<String, IconColors>()
+    private var cacheRandomColors = false
+
+    private fun readConfig(context: Context): IconConfig {
+        val cr = context.contentResolver
+        return IconConfig(
+            Settings.System.getIntForUser(
+                cr, ICON_STYLE, ICON_STYLE_MATERIAL_EXPRESSIVE_ICON, UserHandle.USER_CURRENT
+            ),
+            Settings.System.getIntForUser(
+                cr, ICON_RANDOM_COLORS, 0, UserHandle.USER_CURRENT
+            ) == 1,
+            Settings.System.getIntForUser(
+                cr, ICON_CORNER_STYLE, CORNER_STYLE_ROUND, UserHandle.USER_CURRENT
+            )
+        )
+    }
 
     @JvmStatic
     fun tintIcons(screen: PreferenceScreen?, context: Context?) {
         if (screen == null || context == null) return
+        tintGroup(screen, context, readConfig(context))
+    }
 
-        val iconStyle = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_STYLE,
-            ICON_STYLE_MATERIAL_EXPRESSIVE_ICON,
-            UserHandle.USER_CURRENT
-        )
-
-        val randomColors = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_RANDOM_COLORS,
-            0,
-            UserHandle.USER_CURRENT
-        ) == 1
-
-        val cornerStyle = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_CORNER_STYLE,
-            CORNER_STYLE_ROUND,
-            UserHandle.USER_CURRENT
-        )
-
-        val res = context.resources
-
-        if (randomColors) {
-            colorCache.clear()
-        }
-
-        for (i in 0 until screen.preferenceCount) {
-            val preference = screen.getPreference(i)
-            tintPreferenceIcon(preference, context, res, iconStyle, randomColors, cornerStyle)
-
+    private fun tintGroup(group: PreferenceGroup, context: Context, config: IconConfig) {
+        for (i in 0 until group.preferenceCount) {
+            val preference = group.getPreference(i)
+            tintPreferenceIcon(preference, context, config)
             if (preference is PreferenceGroup) {
-                for (j in 0 until preference.preferenceCount) {
-                    tintPreferenceIcon(
-                        preference.getPreference(j),
-                        context, res, iconStyle, randomColors, cornerStyle
-                    )
-                }
+                tintGroup(preference, context, config)
             }
         }
     }
@@ -140,65 +125,14 @@ object IconTinterUtils {
     @JvmStatic
     fun tintSinglePreferenceIcon(preference: Preference?, context: Context?) {
         if (preference == null || context == null) return
-        if (preference.icon == null) return
-
-        val iconStyle = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_STYLE,
-            ICON_STYLE_MATERIAL_EXPRESSIVE_ICON,
-            UserHandle.USER_CURRENT
-        )
-
-        val randomColors = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_RANDOM_COLORS,
-            0,
-            UserHandle.USER_CURRENT
-        ) == 1
-
-        val cornerStyle = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_CORNER_STYLE,
-            CORNER_STYLE_ROUND,
-            UserHandle.USER_CURRENT
-        )
-
-        tintPreferenceIcon(
-            preference, context, context.resources,
-            iconStyle, randomColors, cornerStyle
-        )
+        tintPreferenceIcon(preference, context, readConfig(context))
     }
 
     @JvmStatic
     fun tintDrawable(source: Drawable?, key: String?, context: Context?): Drawable? {
         if (source == null || context == null) return null
-
-        val iconStyle = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_STYLE,
-            ICON_STYLE_MATERIAL_EXPRESSIVE_ICON,
-            UserHandle.USER_CURRENT
-        )
-
-        val randomColors = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_RANDOM_COLORS,
-            0,
-            UserHandle.USER_CURRENT
-        ) == 1
-
-        val cornerStyle = Settings.System.getIntForUser(
-            context.contentResolver,
-            ICON_CORNER_STYLE,
-            CORNER_STYLE_ROUND,
-            UserHandle.USER_CURRENT
-        )
-
         val icon = extractTintableGlyph(unwrapToOriginalIcon(source)).mutate()
-        return buildTintedIcon(
-            icon, key, context, context.resources,
-            iconStyle, randomColors, cornerStyle
-        )
+        return buildTintedIcon(icon, key, context, readConfig(context))
     }
 
     private fun unwrapToOriginalIcon(drawable: Drawable): Drawable {
@@ -212,9 +146,7 @@ object IconTinterUtils {
     }
 
     private fun extractTintableGlyph(drawable: Drawable): Drawable {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-            drawable is AdaptiveIconDrawable
-        ) {
+        if (drawable is AdaptiveIconDrawable) {
             drawable.foreground?.let { return it }
         }
         if (drawable is LayerDrawable && drawable.numberOfLayers >= 2) {
@@ -223,43 +155,27 @@ object IconTinterUtils {
         return drawable
     }
 
-    private fun tintPreferenceIcon(
-        preference: Preference,
-        context: Context,
-        res: Resources,
-        iconStyle: Int,
-        randomColors: Boolean,
-        cornerStyle: Int
-    ) {
+    private fun tintPreferenceIcon(preference: Preference, context: Context, config: IconConfig) {
         val rawIcon: Drawable = preference.icon ?: return
         val icon: Drawable = extractTintableGlyph(unwrapToOriginalIcon(rawIcon)).mutate()
-        preference.icon = buildTintedIcon(
-            icon, preference.key, context, res, iconStyle, randomColors, cornerStyle
-        )
+        preference.icon = buildTintedIcon(icon, preference.key, context, config)
     }
 
     private fun buildTintedIcon(
         icon: Drawable,
         key: String?,
         context: Context,
-        res: Resources,
-        iconStyle: Int,
-        randomColors: Boolean,
-        cornerStyle: Int
+        config: IconConfig
     ): Drawable {
-        val colors: IconColors = if (randomColors) {
-            getRandomColors(res)
-        } else {
-            getCachedColorsForPreference(key, res)
-        }
+        val colors = getColorsForPreference(key, context.resources, config.randomColors)
 
-        val cornerRadiusDp = if (cornerStyle == CORNER_STYLE_ROUND) {
+        val cornerRadiusDp = if (config.cornerStyle == CORNER_STYLE_ROUND) {
             ROUND_CORNER_RADIUS_DP
         } else {
             SQUARISH_CORNER_RADIUS_DP
         }
 
-        return when (iconStyle) {
+        return when (config.style) {
             ICON_STYLE_MATERIAL_EXPRESSIVE_ICON -> {
                 buildIconWithBackground(
                     icon, colors.bg,
@@ -444,30 +360,41 @@ object IconTinterUtils {
         return Color.HSVToColor(hsv)
     }
 
+    @ColorInt
     private fun resolveThemeColorAccent(context: Context): Int {
         val typedValue = TypedValue()
         context.theme.resolveAttribute(android.R.attr.colorAccent, typedValue, true)
-        return typedValue.data
+        return if (typedValue.resourceId != 0) {
+            context.getColor(typedValue.resourceId)
+        } else {
+            typedValue.data
+        }
     }
 
-    private fun getCachedColorsForPreference(key: String?, res: Resources): IconColors {
-        val safeKey = key ?: ""
-        colorCache[safeKey]?.let { return it }
-
-        val colorIndex = abs(safeKey.hashCode()) % MATERIAL_COLOR_BG_RES_IDS.size
-        val bg = res.getColor(MATERIAL_COLOR_BG_RES_IDS[colorIndex], null)
-        val fg = res.getColor(MATERIAL_COLOR_FG_RES_IDS[colorIndex], null)
-        val colors = IconColors(bg, fg)
-        colorCache[safeKey] = colors
-        return colors
+    private fun getColorsForPreference(
+        key: String?,
+        res: Resources,
+        randomColors: Boolean
+    ): IconColors {
+        if (cacheRandomColors != randomColors) {
+            colorCache.clear()
+            cacheRandomColors = randomColors
+        }
+        if (key.isNullOrEmpty()) {
+            return colorsAt(colorIndex(key, randomColors), res)
+        }
+        return colorCache.getOrPut(key) { colorsAt(colorIndex(key, randomColors), res) }
     }
 
-    private fun getRandomColors(res: Resources): IconColors {
-        val colorIndex = Random.nextInt(MATERIAL_COLOR_BG_RES_IDS.size)
-        val bg = res.getColor(MATERIAL_COLOR_BG_RES_IDS[colorIndex], null)
-        val fg = res.getColor(MATERIAL_COLOR_FG_RES_IDS[colorIndex], null)
-        return IconColors(bg, fg)
+    private fun colorIndex(key: String?, randomColors: Boolean): Int {
+        val size = MATERIAL_COLOR_BG_RES_IDS.size
+        return if (randomColors) Random.nextInt(size) else (key ?: "").hashCode().mod(size)
     }
+
+    private fun colorsAt(index: Int, res: Resources) = IconColors(
+        res.getColor(MATERIAL_COLOR_BG_RES_IDS[index], null),
+        res.getColor(MATERIAL_COLOR_FG_RES_IDS[index], null)
+    )
 
     @ColorInt
     private fun increaseSaturation(@ColorInt color: Int, saturationBoost: Float): Int {
