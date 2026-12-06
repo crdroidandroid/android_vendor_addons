@@ -75,6 +75,7 @@ object IconTinterUtils {
     private const val ROUND_CORNER_RADIUS_DP = 99
     private const val SQUARISH_CORNER_RADIUS_DP = 15
     private const val BG_PADDING_DP = 8
+    private const val ICON_SIZE_DP = 24
     private const val OUTLINE_WIDTH_DP = 2
     private const val BG_ALPHA = 0.4f
     private const val ICON_SATURATION_BOOST = 0.3f
@@ -246,6 +247,34 @@ object IconTinterUtils {
         }
     }
 
+    private fun buildIconLayers(
+        background: Drawable,
+        icon: Drawable,
+        context: Context
+    ): LayerDrawable {
+        val density = context.resources.displayMetrics.density
+        val padding = (BG_PADDING_DP * density).toInt()
+        val width = icon.intrinsicWidth
+        val height = icon.intrinsicHeight
+        return LayerDrawable(arrayOf(background, icon)).apply {
+            setId(1, ICON_LAYER_ID)
+            if (width <= 0 || height <= 0) {
+                setLayerInset(1, padding, padding, padding, padding)
+            } else {
+                val size = maxOf(width, height, (ICON_SIZE_DP * density).toInt())
+                val left = (size - width) / 2
+                val top = (size - height) / 2
+                setLayerInset(
+                    1,
+                    padding + left,
+                    padding + top,
+                    padding + size - width - left,
+                    padding + size - height - top
+                )
+            }
+        }
+    }
+
     private fun buildIconWithBackground(
         icon: Drawable,
         bgColor: Int,
@@ -254,7 +283,6 @@ object IconTinterUtils {
         context: Context
     ): Drawable {
         val density = context.resources.displayMetrics.density
-        val padding = (BG_PADDING_DP * density).toInt()
         val cornerRadius = (cornerRadiusDp * density).toInt()
 
         val bgDrawable = GradientDrawable().apply {
@@ -263,12 +291,7 @@ object IconTinterUtils {
             setColor(bgColor)
         }
 
-        icon.setBounds(0, 0, icon.intrinsicWidth, icon.intrinsicHeight)
-
-        val layerDrawable = LayerDrawable(arrayOf<Drawable>(bgDrawable, icon)).apply {
-            setId(1, ICON_LAYER_ID)
-            setLayerInset(1, padding, padding, padding, padding)
-        }
+        val layerDrawable = buildIconLayers(bgDrawable, icon, context)
 
         icon.setTint(iconColor)
         icon.setTintMode(PorterDuff.Mode.SRC_ATOP)
@@ -283,7 +306,6 @@ object IconTinterUtils {
         context: Context
     ): Drawable {
         val density = context.resources.displayMetrics.density
-        val padding = (BG_PADDING_DP * density).toInt()
         val cornerRadius = (cornerRadiusDp * density).toInt()
 
         val startColor = adjustSaturation(
@@ -305,12 +327,7 @@ object IconTinterUtils {
             setGradientCenter(0.5f, 0.5f)
         }
 
-        icon.setBounds(0, 0, icon.intrinsicWidth, icon.intrinsicHeight)
-
-        val layerDrawable = LayerDrawable(arrayOf<Drawable>(bgDrawable, icon)).apply {
-            setId(1, ICON_LAYER_ID)
-            setLayerInset(1, padding, padding, padding, padding)
-        }
+        val layerDrawable = buildIconLayers(bgDrawable, icon, context)
 
         icon.setTint(Color.WHITE)
         icon.setTintMode(PorterDuff.Mode.SRC_ATOP)
@@ -327,7 +344,6 @@ object IconTinterUtils {
         useAccentForIcon: Boolean
     ): Drawable {
         val density = context.resources.displayMetrics.density
-        val padding = (BG_PADDING_DP * density).toInt()
         val outlineWidth = (OUTLINE_WIDTH_DP * density).toInt()
         val cornerRadius = (cornerRadiusDp * density).toInt()
 
@@ -338,12 +354,7 @@ object IconTinterUtils {
             setStroke(outlineWidth, outlineColor)
         }
 
-        icon.setBounds(0, 0, icon.intrinsicWidth, icon.intrinsicHeight)
-
-        val layerDrawable = LayerDrawable(arrayOf<Drawable>(outlineDrawable, icon)).apply {
-            setId(1, ICON_LAYER_ID)
-            setLayerInset(1, padding, padding, padding, padding)
-        }
+        val layerDrawable = buildIconLayers(outlineDrawable, icon, context)
 
         val iconColor = if (useAccentForIcon) resolveThemeColorAccent(context) else outlineColor
         icon.setTint(iconColor)
