@@ -5,7 +5,9 @@
 
 package com.android.crdroid.utils
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.database.ContentObserver
 import android.graphics.Color
@@ -92,17 +94,24 @@ object IconTinterUtils {
     private val colorCache = HashMap<String, IconColors>()
     private var cacheRandomColors = false
 
+    // Apps without cross-user access can only read their own user's settings
+    private fun settingsUser(context: Context): Int =
+        if (context.checkSelfPermission(Manifest.permission.INTERACT_ACROSS_USERS_FULL) ==
+            PackageManager.PERMISSION_GRANTED
+        ) UserHandle.USER_CURRENT else UserHandle.myUserId()
+
     private fun readConfig(context: Context): IconConfig {
         val cr = context.contentResolver
+        val user = settingsUser(context)
         return IconConfig(
             Settings.System.getIntForUser(
-                cr, ICON_STYLE, ICON_STYLE_MATERIAL_EXPRESSIVE_ICON, UserHandle.USER_CURRENT
+                cr, ICON_STYLE, ICON_STYLE_MATERIAL_EXPRESSIVE_ICON, user
             ),
             Settings.System.getIntForUser(
-                cr, ICON_RANDOM_COLORS, 0, UserHandle.USER_CURRENT
+                cr, ICON_RANDOM_COLORS, 0, user
             ) == 1,
             Settings.System.getIntForUser(
-                cr, ICON_CORNER_STYLE, CORNER_STYLE_ROUND, UserHandle.USER_CURRENT
+                cr, ICON_CORNER_STYLE, CORNER_STYLE_ROUND, user
             )
         )
     }
@@ -438,17 +447,18 @@ object IconTinterUtils {
     ) : ContentObserver(handler) {
 
         fun register() {
+            val user = settingsUser(context)
             context.contentResolver.registerContentObserver(
                 Settings.System.getUriFor(ICON_STYLE),
-                false, this, UserHandle.USER_CURRENT
+                false, this, user
             )
             context.contentResolver.registerContentObserver(
                 Settings.System.getUriFor(ICON_RANDOM_COLORS),
-                false, this, UserHandle.USER_CURRENT
+                false, this, user
             )
             context.contentResolver.registerContentObserver(
                 Settings.System.getUriFor(ICON_CORNER_STYLE),
-                false, this, UserHandle.USER_CURRENT
+                false, this, user
             )
         }
 
