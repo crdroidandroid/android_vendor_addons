@@ -6,11 +6,15 @@ import android.content.Intent;
 import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Handler;
+import android.os.Process;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.SparseArray;
 
 import com.android.internal.os.BackgroundThread;
+import com.android.server.LocalServices;
+import com.android.server.net.NetworkPolicyManagerInternal;
 import com.android.server.wm.sandbox.SandboxConfigStorage;
 
 import org.json.JSONArray;
@@ -41,6 +45,7 @@ public class SandboxIsolationRepository {
     private final Set<String> mHideDevOptsPackages = ConcurrentHashMap.newKeySet();
     private final Map<String, int[]> mGidRestrictions = new ConcurrentHashMap<>();
     private final Set<String> mDataIsolationPackages = ConcurrentHashMap.newKeySet();
+    private final Object mNetworkSyncLock = new Object();
 
     public SandboxIsolationRepository(Context context) {
         mContext = context;
@@ -147,6 +152,7 @@ public class SandboxIsolationRepository {
         } else {
             mGidRestrictions.put(key, gids);
         }
+        syncNetworkRestrictions();
         scheduleSave();
     }
 
@@ -187,6 +193,39 @@ public class SandboxIsolationRepository {
         mDataIsolationPackages.addAll(dataIso);
 
         loadGidRestrictions(config);
+        syncNetworkRestrictions();
+    }
+
+    public void syncNetworkRestrictions() {
+        NetworkPolicyManagerInternal npmi =
+                LocalServices.getService(NetworkPolicyManagerInternal.class);
+        if (npmi == null) return;
+        synchronized (mNetworkSyncLock) {
+            SparseArray<Set<String>> restrictedByUser = new SparseArray<>();
+            for (Map.Entry<String, int[]> entry : mGidRestrictions.entrySet()) {
+                int[] gids = entry.getValue();
+                if (gids == null) continue;
+                boolean blocksInet = false;
+                for (int gid : gids) {
+                    if (gid == Process.INET_GID) {
+                        blocksInet = true;
+                        break;
+                    }
+                }
+                if (!blocksInet) continue;
+                String key = entry.getKey();
+                String pkg = getPackageName(key);
+                if (TextUtils.isEmpty(pkg)) continue;
+                int userId = getUserId(key);
+                Set<String> pkgs = restrictedByUser.get(userId);
+                if (pkgs == null) {
+                    pkgs = new HashSet<>();
+                    restrictedByUser.put(userId, pkgs);
+                }
+                pkgs.add(pkg);
+            }
+            npmi.setSandboxNetworkRestrictedPackages(restrictedByUser);
+        }
     }
 
     private Set<String> loadSet(JSONObject config, String key) {

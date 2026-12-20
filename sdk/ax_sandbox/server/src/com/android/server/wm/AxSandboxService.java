@@ -65,10 +65,14 @@ public final class AxSandboxService extends SystemService {
             mAppLockService.cleanupPackage(packageName, userId);
             mAppHideService.setPackageHidden(packageName, false, userId);
             mIsolationService.removeSandboxedPackage(packageName, userId);
+            mIsolationService.setRestrictedGids(packageName, null, userId);
+            mIsolationService.setSandboxDataIsolationEnabled(packageName, false, userId);
             if (removedForAll || userId == 0) {
                 mAppLockService.cleanupPackage(packageName, 999);
                 mAppHideService.setPackageHidden(packageName, false, 999);
                 mIsolationService.removeSandboxedPackage(packageName, 999);
+                mIsolationService.setRestrictedGids(packageName, null, 999);
+                mIsolationService.setSandboxDataIsolationEnabled(packageName, false, 999);
             }
             mAppHideService.clearNotificationsForPackage(packageName);
         }
