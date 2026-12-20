@@ -1,4 +1,4 @@
-package com.android.axion.sandbox.ui
+package com.crdroid.sandbox.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -47,12 +47,12 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import android.provider.Settings
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.android.axion.sandbox.security.SandboxSecurityManager.BiometricType
-import com.android.axion.sandbox.security.SandboxSecurityManager.BiometricType.FACE
-import com.android.axion.sandbox.security.SandboxSecurityManager.BiometricType.NONE
-import com.android.axion.sandbox.shared.R
-import com.android.axion.sandbox.ui.BouncerPrompt
-import com.android.axion.sandbox.ui.ZoomFadeContainer
+import com.crdroid.sandbox.security.SandboxSecurityManager.BiometricType
+import com.crdroid.sandbox.security.SandboxSecurityManager.BiometricType.FACE
+import com.crdroid.sandbox.security.SandboxSecurityManager.BiometricType.NONE
+import com.crdroid.sandbox.shared.R
+import com.crdroid.sandbox.ui.BouncerPrompt
+import com.crdroid.sandbox.ui.ZoomFadeContainer
 import kotlin.math.PI
 import kotlin.math.pow
 import kotlin.math.sin

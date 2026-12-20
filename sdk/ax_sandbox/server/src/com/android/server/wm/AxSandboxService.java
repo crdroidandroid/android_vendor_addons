@@ -32,6 +32,7 @@ import java.util.Set;
 public final class AxSandboxService extends SystemService {
 
     public static final String SANDBOX_PACKAGE = AppLockService.SANDBOX_PACKAGE;
+    public static final String LEGACY_SANDBOX_PACKAGE = "com.android.axion.sandbox";
     public static final Set<String> BLACKLISTED_PACKAGES = AppLockService.BLACKLISTED_PACKAGES;
 
     private final ActivityTaskManagerService mAtms;

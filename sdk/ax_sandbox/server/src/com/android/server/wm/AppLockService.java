@@ -39,15 +39,15 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class AppLockService {
-    public static final String SANDBOX_PACKAGE = "com.android.axion.sandbox";
+    public static final String SANDBOX_PACKAGE = "com.crdroid.sandbox";
     private static final ComponentName UNLOCK_PROMPT_COMPONENT = new ComponentName(
-            SANDBOX_PACKAGE, "com.android.axion.sandbox.AuthenticateActivity");
+            SANDBOX_PACKAGE, "com.crdroid.sandbox.AuthenticateActivity");
 
     private static final String EXTRA_LOCKED_UID = "LOCKED_UID";
     private static final String EXTRA_LOCKED_PACKAGE = "LOCKED_PACKAGE";
     private static final String EXTRA_LOCKED_COMPONENT = "LOCKED_COMPONENT";
     private static final String EXTRA_USER_ID = "user_id";
-    private static final String ACTION_SYSTEM_UNLOCK = "com.android.axion.sandbox.action.SYSTEM_UNLOCK";
+    private static final String ACTION_SYSTEM_UNLOCK = "com.crdroid.sandbox.action.SYSTEM_UNLOCK";
 
     public static final int LOCK_BEHAVIOR_ON_LEAVE = 0;
     public static final int LOCK_BEHAVIOR_TIMEOUT = 1;

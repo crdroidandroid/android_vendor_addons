@@ -1,4 +1,4 @@
-package com.android.axion.sandbox.security
+package com.crdroid.sandbox.security
 
 import android.content.Context
 import android.content.pm.PackageManager

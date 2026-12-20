@@ -1,4 +1,4 @@
-package com.android.axion.sandbox.ui
+package com.crdroid.sandbox.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -49,13 +49,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.android.axion.sandbox.security.SandboxSecurityManager.BiometricType
-import com.android.axion.sandbox.security.SandboxSecurityManager.BiometricType.FACE
-import com.android.axion.sandbox.security.SandboxSecurityManager.BiometricType.NONE
-import com.android.axion.sandbox.shared.R
-import com.android.axion.sandbox.ui.BouncerPrompt
-import com.android.axion.sandbox.ui.PinInputDisplay
-import com.android.axion.sandbox.ui.ZoomFadeContainer
+import com.crdroid.sandbox.security.SandboxSecurityManager.BiometricType
+import com.crdroid.sandbox.security.SandboxSecurityManager.BiometricType.FACE
+import com.crdroid.sandbox.security.SandboxSecurityManager.BiometricType.NONE
+import com.crdroid.sandbox.shared.R
+import com.crdroid.sandbox.ui.BouncerPrompt
+import com.crdroid.sandbox.ui.PinInputDisplay
+import com.crdroid.sandbox.ui.ZoomFadeContainer
 import kotlin.math.PI
 import kotlin.math.sin
 import kotlinx.coroutines.coroutineScope
