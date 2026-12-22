@@ -1259,4 +1259,123 @@
     <family customizationType="new-named-family" name="ZnikomitNo24">
         <font weight="300" style="normal">ZnikomitNo24.ttf</font>
     </family>
+
+    <!-- Lock screen clock faces, shared by SystemUI and ThemeStore -->
+    <family customizationType="new-named-family" name="clock-ayame">
+        <font weight="400" style="normal">Ayame.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-bebas">
+        <font weight="400" style="normal">Bebas.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-bebas-neue">
+        <font weight="400" style="normal">bebasneue.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-bebas-neue-bold">
+        <font weight="700" style="normal">bebasneue_bold.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-blackout">
+        <font weight="400" style="normal">Blackout.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-br-sc">
+        <font weight="400" style="normal">BR_SC.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-carthart">
+        <font weight="400" style="normal">FontsFree-Net-Carthart.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-cattya-brown">
+        <font weight="400" style="normal">cattyabrown.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-cotta">
+        <font weight="400" style="normal">Cotta.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-electroharmonix">
+        <font weight="400" style="normal">Electroharmonix.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-encode-sans-bold">
+        <font weight="700" style="normal">EncodeSansBold.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-encode-sans-light">
+        <font weight="250" style="normal">EncodeSansLight.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-expanse">
+        <font weight="400" style="normal">Expanse.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-fontarian">
+        <font weight="400" style="normal">Fontarian.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-general-sans">
+        <font weight="700" style="normal">general_sans.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-getaway">
+        <font weight="400" style="normal">Getaway.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-gobold">
+        <font weight="400" style="normal">Gobold.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-golden-age">
+        <font weight="400" style="normal">GoldenAge.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-heathergreen">
+        <font weight="400" style="normal">Heathergreen.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-hollow">
+        <font weight="400" style="normal">Hollow.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-hollow2">
+        <font weight="400" style="normal">Hollow2.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-japanese3017">
+        <font weight="400" style="normal">japanese3017.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-kenyen">
+        <font weight="400" style="normal">Kenyen.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-lastochka">
+        <font weight="400" style="normal">Lastochka.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-light-pixel">
+        <font weight="400" style="normal">LightPixel.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-longest">
+        <font weight="100" style="normal">Longest.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-montserrat-bold">
+        <font weight="700" style="normal">montserrat_bold.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-neumatic">
+        <font weight="700" style="normal">Neumatic.otf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-ntype82">
+        <font weight="400" style="normal">ntype82.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-playfair-display">
+        <font weight="400" style="normal">PlayfairDisplay.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-quartilla">
+        <font weight="100" style="normal">Quartilla.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-samsung7">
+        <font weight="700" style="normal">samsung7.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-sans-bold">
+        <font weight="700" style="normal">Sans_Bold.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-slate-bold">
+        <font weight="700" style="normal">SlateForOnePlus-Bold.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-slate-medium">
+        <font weight="500" style="normal">SlateForOnePlus-Medium.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-slate-regular">
+        <font weight="400" style="normal">SlateFromOP-Regular.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-subway">
+        <font weight="400" style="normal">subway.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-tallclock">
+        <font weight="400" style="normal">tallclock.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="clock-varino">
+        <font weight="400" style="normal">Varino.otf</font>
+    </family>
 </fonts-modification>
