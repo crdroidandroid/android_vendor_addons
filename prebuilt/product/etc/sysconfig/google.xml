@@ -134,6 +134,11 @@
      <!-- AI services open-source network component can bind to Speech Recognition Services. -->
     <allow-association target="com.google.android.as.oss" allowed="com.google.android.tts" />
 
+    <!-- AI services open-source network component can bind back to the core package, AI Core and Glasses Secure service. -->
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.as" />
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.aicore" />
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.glasses.secure" />
+
      <!-- Specify the explicit set of other applications that Glasses Secure service is allowed to interact with.-->
     <allow-association target="com.google.android.glasses.secure" allowed="com.google.android.as.oss" />
 
