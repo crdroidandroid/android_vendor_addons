@@ -125,6 +125,15 @@
     <!-- AI services can bind to Settings Intelligence. -->
     <allow-association target="com.google.android.as" allowed="com.google.android.settings.intelligence"/>
 
+    <!-- The Now Playing package can bind to Android System Intelligence (Private Core Compute). -->
+    <allow-association target="com.google.android.as" allowed="com.google.android.apps.pixel.nowplaying" />
+
+     <!-- The Now Playing package can bind to the open-source PCS component. -->
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.apps.pixel.nowplaying" />
+
+     <!-- AI services open-source network component can bind to Speech Recognition Services. -->
+    <allow-association target="com.google.android.as.oss" allowed="com.google.android.tts" />
+
      <!-- Specify the explicit set of other applications that Glasses Secure service is allowed to interact with.-->
     <allow-association target="com.google.android.glasses.secure" allowed="com.google.android.as.oss" />
 
