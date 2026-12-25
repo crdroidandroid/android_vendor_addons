@@ -33,4 +33,7 @@
     <string name="config_systemTextIntelligence" translatable="false">com.google.android.as</string>
     <string name="config_systemUiIntelligence" translatable="false">com.google.android.as</string>
     <string name="config_systemVisualIntelligence" translatable="false">com.google.android.as</string>
+
+    <!-- The component name for the system's default music recognition service. -->
+    <string name="config_defaultMusicRecognitionService" translatable="false">com.google.android.googlequicksearchbox/com.google.android.apps.search.soundsearch.service.SoundSearchService</string>
 </resources>
